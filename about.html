@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Watchify Heritage</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="w-body-theme w-wrapper">
+
+    <nav class="w-nav" id="navbar">
+        <div class="w-nav-container">
+            <div class="w-logo">WATCHIFY</div>
+            <ul class="w-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Collections</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="w-about-section">
+        <div class="w-about-container">
+            <div class="w-about-content">
+                <p class="w-subtitle">SINCE 2025</p>
+                <h1 class="w-gold-title">OUR <span class="w-gold-highlight">HERITAGE</span></h1>
+                
+                <div class="w-story-box">
+                    <p>Watchify is a symbol of precision and luxury. Representing the fusion of technology and fashion, we strive to bring world-class horology to the digital landscape.</p>
+                    <p>Each timepiece is a masterpiece designed to offer a real-world e-commerce experience to our customers at <strong>DHA Suffa University</strong>. This project serves as a cornerstone of our growth in the <strong>Department of Computer Science</strong>.</p>
+                </div>
+
+                <div class="w-stats-grid">
+                    <div class="w-stat-item">
+                        <span class="w-stat-num">100%</span>
+                        <span class="w-stat-label">Authentic</span>
+                    </div>
+                    <div class="w-stat-item">
+                        <span class="w-stat-num">24/7</span>
+                        <span class="w-stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-team-display">
+                <div class="w-glass-card" id="tilt-card">
+                    <div class="w-card-inner">
+                        <h3 class="w-gold-highlight">THE CREATORS</h3>
+                        <ul class="w-team-list">
+                            <li><strong>Alisha Amir</strong> <br> <small>Project Leader</small></li>
+                            <li><strong>Hussaina Fakhri</strong> <br> <small>Development</small></li>
+                            <li><strong>Ayesha Saeed</strong> <br> <small>Design Strategy</small></li>
+                        </ul>
+                        <div class="w-card-footer">
+                            AICT Project - Fall 2025
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="w-footer">
+        <p>Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed</p>
+    </footer>
+
+    <script>
+        const card = document.getElementById('tilt-card');
+        const container = document.querySelector('.w-about-section');
+
+        // 1. 3D Tilt Effect logic
+        container.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}px) rotateX(${yAxis}px)`;
+        });
+
+        // 2. Reset on mouse leave
+        container.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = 'all 0.5s ease';
+        });
+
+        container.addEventListener('mouseenter', () => {
+            card.style.transition = 'none';
+        });
+
+        // 3. Navbar logic
+        window.addEventListener("scroll", function() {
+            var nav = document.getElementById("navbar");
+            if (window.scrollY > 50) nav.classList.add("w-scrolled");
+            else nav.classList.remove("w-scrolled");
+        });
+    </script>
+</body>
+</html>

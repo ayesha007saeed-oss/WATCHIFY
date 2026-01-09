@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchify | The Art of Time</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="w-body-theme">
+
+    <nav class="w-nav" id="navbar">
+        <div class="w-nav-container">
+            <div class="w-logo">WATCHIFY</div>
+            <ul class="w-nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Collections</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="w-hero">
+        <div class="w-hero-bg" id="parallax-bg"></div>
+        <div class="w-overlay"></div>
+
+        <div class="w-hero-content" id="parallax-text">
+            <p class="w-gold-tag">FALL - 2025 COLLECTION</p>
+            <h1>TIMELESS <br><span class="w-gold-highlight">LUXURY</span></h1>
+            <p class="w-hero-desc">Experience the fusion of craftsmanship and modern aesthetics.</p>
+            
+            <div class="w-hero-actions">
+                <a href="products.html" class="w-btn-solid">EXPLORE VARIETY</a>
+                <a href="about.html" class="w-btn-outline">OUR STORY</a>
+            </div>
+        </div>
+
+        <div class="w-scroll-indicator">
+            <div class="w-mouse">
+                <div class="w-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="w-footer">
+        <p>Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed</p>
+        <p class="w-sub-footer">DHA Suffa University - Department of Computer Science</p>
+    </footer>
+
+    <script>
+        // 1. Navbar Glass Effect on Scroll
+        window.addEventListener("scroll", function() {
+            var nav = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                nav.classList.add("w-scrolled");
+            } else {
+                nav.classList.remove("w-scrolled");
+            }
+        });
+
+        // 2. 3D Parallax Mouse Effect
+        document.addEventListener("mousemove", parallax);
+        function parallax(e) {
+            // Select the elements to animate
+            const bg = document.getElementById('parallax-bg');
+            const text = document.getElementById('parallax-text');
+            
+            // Calculate mouse position relative to center screen
+            const x = (window.innerWidth - e.pageX * 2) / 90;
+            const y = (window.innerHeight - e.pageY * 2) / 90;
+
+            // Apply different speeds for depth effect
+            // Background moves slowly (Depth)
+            bg.style.transform = `scale(1.1) translateX(${x}px) translateY(${y}px)`;
+            
+            // Text moves slightly faster in opposite direction (Foreground)
+            text.style.transform = `translateX(${-x * 0.5}px) translateY(${-y * 0.5}px)`;
+        }
+    </script>
+</body>
+</html>

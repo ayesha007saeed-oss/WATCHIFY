@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Watchify Premium</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="w-body-theme w-wrapper">
+
+    <nav class="w-nav" id="navbar">
+        <div class="w-nav-container">
+            <div class="w-logo">WATCHIFY</div>
+            <ul class="w-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Collections</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="w-cart-counter">
+                CART (<span id="cart-count">0</span>)
+            </div>
+        </div>
+    </nav>
+
+    <section class="w-shop-section">
+        <div class="w-shop-header">
+            <p class="w-subtitle">CURATED SELECTION</p>
+            <h1 class="w-gold-title">OUR <span class="w-gold-highlight">COLLECTIONS</span></h1>
+            
+            <div class="w-filter-bar">
+                <button class="w-filter-btn active" data-filter="all">ALL</button>
+                <button class="w-filter-btn" data-filter="Luxury">LUXURY</button>
+                <button class="w-filter-btn" data-filter="Chronograph">CHRONOGRAPH</button>
+                <button class="w-filter-btn" data-filter="Automatic">AUTOMATIC</button>
+            </div>
+        </div>
+
+        <div class="w-product-grid" id="product-container">
+            </div>
+    </section>
+
+    <footer class="w-footer">
+        <p>Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed</p>
+    </footer>
+
+    <script>
+        // 1. Data Structure - Multiple Varieties [cite: 17]
+        const products = [
+            { id: 1, name: "Sveston Phantom", category: "Luxury", price: "15,500", img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500" },
+            { id: 2, name: "Ocean Master", category: "Automatic", price: "28,000", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" },
+            { id: 3, name: "Golden Heritage", category: "Luxury", price: "42,000", img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500" },
+            { id: 4, name: "Speed-Dial Pro", category: "Chronograph", price: "12,900", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500" },
+            { id: 5, name: "Night Walker", category: "Automatic", price: "19,500", img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500" },
+            { id: 6, name: "Titanium Sport", category: "Chronograph", price: "24,000", img: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500" }
+        ];
+
+        let cartCount = 0;
+
+        // 2. Render Products with Animation Delay
+        function renderShop(filter = 'all') {
+            const container = document.getElementById('product-container');
+            container.innerHTML = "";
+            
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'w-product-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="w-img-box">
+                        <img src="${p.img}" alt="${p.name}">
+                        <div class="w-category-tag">${p.category}</div>
+                    </div>
+                    <div class="w-product-info">
+                        <h3>${p.name}</h3>
+                        <p class="w-price">Rs. ${p.price}</p>
+                        <button class="w-add-btn" onclick="addToCart()">ADD TO BAG</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 3. Cart Logic
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            // Visual feedback
+            const cartText = document.querySelector('.w-cart-counter');
+            cartText.style.color = "var(--w-gold)";
+            setTimeout(() => cartText.style.color = "white", 500);
+        }
+
+        // 4. Filtering Logic
+        document.querySelectorAll('.w-filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelector('.w-filter-btn.active').classList.remove('active');
+                e.target.classList.add('active');
+                renderShop(e.target.dataset.filter);
+            });
+        });
+
+        // Initial Load
+        window.onload = () => renderShop();
+    </script>
+</body>
+</html>

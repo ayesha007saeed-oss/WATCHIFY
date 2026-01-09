@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Watchify</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="w-body-theme w-wrapper">
+
+    <nav class="w-nav" id="navbar">
+        <div class="w-nav-container">
+            <div class="w-logo">WATCHIFY</div>
+            <ul class="w-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Collections</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="w-contact-section">
+        <div class="w-contact-wrapper">
+            <div class="w-header-group">
+                <p class="w-subtitle">24/7 SUPPORT</p>
+                <h1 class="w-gold-title">GET IN <span class="w-gold-highlight">TOUCH</span></h1>
+                <p class="w-desc">Have a question about a timepiece? Our team at DHA Suffa University is ready to assist.</p>
+            </div>
+
+            <div class="w-contact-box">
+                <form id="contactForm" onsubmit="return false;">
+                    <div class="w-input-group"> 
+                        <input type="text" class="w-input" placeholder=" " id="name" required>
+                        <label class="w-floating-label">Your Name</label>
+                    </div>
+
+                    <div class="w-input-group">
+                        <input type="email" class="w-input" placeholder=" " id="email" required>
+                        <label class="w-floating-label">Email Address</label>
+                    </div>
+
+                    <div class="w-input-group">
+                        <textarea class="w-input w-textarea" placeholder=" " id="message" rows="4" required></textarea>
+                        <label class="w-floating-label">How can we help?</label>
+                    </div>
+
+                    <button type="submit" class="w-btn-solid w-full-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="w-footer">
+        <p>Developed by: <strong>Alisha Amir (Leader)</strong> | Hussaina Fakhri | Ayesha Saeed</p>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener("scroll", function() {
+            var nav = document.getElementById("navbar");
+            if (window.scrollY > 50) nav.classList.add("w-scrolled");
+            else nav.classList.remove("w-scrolled");
+        });
+
+        // Form Animation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.w-btn-solid');
+            const originalText = btn.innerText;
+            btn.innerText = "SENDING...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                btn.innerText = "MESSAGE SENT ✓";
+                btn.style.background = "#27ae60"; 
+                btn.style.color = "white";
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    btn.innerText = originalText;
+                    btn.style.background = "var(--w-gold)";
+                    btn.style.color = "black";
+                    btn.style.opacity = "1";
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
